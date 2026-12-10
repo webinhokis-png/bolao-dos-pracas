@@ -12,3 +12,5 @@
 
 
 #fixtures .fixture-team img{width:72px;height:72px;max-width:100%;object-fit:contain;transform:none;clip-path:none}#fixtures .fixture-team{gap:8px}#fixtures::before{content:"VISUAL 17";display:block;font-size:11px;color:#c5cedc;margin-bottom:6px}
+
+.review-panel{padding:8px;text-align:left}.review-panel h2{font-size:20px}.review-panel h3{color:#eac66c;font-size:14px}.review-panel .review-match{display:block;width:100%;min-height:48px;background:#172338;color:#fff;border:1px solid #475569;margin:5px 0;font-size:14px}.review-panel p{font-size:13px}button:disabled{opacity:.5;cursor:not-allowed}
