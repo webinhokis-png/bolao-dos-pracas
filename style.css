@@ -11,3 +11,5 @@
 
 /* v11: magnify visible crest artwork inside its reserved space */
 #fixtures .fixture-team img{width:72px;height:72px;transform:scale(2.25);transform-origin:center;pointer-events:none}#fixtures .fixture-team{gap:8px}#fixtures .fixture-team>span{position:relative;z-index:1;background:#0b1322}#fixtures .fixture-card{overflow:hidden}#fixtures .fixture-team img{clip-path:inset(20%)}
+
+#fixtures .fixture-team img{width:88px!important;height:88px!important;max-width:100%;transform:scale(2.5);clip-path:none;object-fit:contain}#fixtures .fixture-team>span{z-index:1}#fixtures::before{content:"VISUAL 12";display:block;font-size:11px;color:#c5cedc;margin-bottom:6px}
