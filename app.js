@@ -8,19 +8,25 @@ function renderReceipt(data){
  fixtureStatus.textContent='✓ Envio registrado no laboratório';
  const panel=document.createElement('section');panel.className='review-panel';
  function add(tag,value){const el=document.createElement(tag);el.textContent=value;panel.append(el);return el;}
- add('h2','✓ Palpites registrados!');
+ const logo=document.createElement('img');logo.src='icon-192.png';logo.alt='Escudo do Bolão dos Praças';logo.width=72;logo.height=72;logo.style.cssText='display:block;margin:0 auto 12px;border-radius:12px';panel.append(logo);const brand=add('h3','BOLÃO DOS PRAÇAS');brand.style.textAlign='center';const heading=add('h2','✓ Palpites registrados!');heading.style.cssText='color:#86efac;text-align:center';
  add('p','COMPROVANTE DE TESTE · Sem validade oficial');
- add('p',r.participante+' · '+r.rodada+'ª rodada');
- add('p',r.competicao);
- add('p','18 de 18 palpites · '+r.dataBrasil+' às '+r.horaBrasil+' (Brasília)');
- const protocol=add('p','Protocolo: '+r.protocolo);protocol.style.overflowWrap='anywhere';
+ const origin=r.origemDescricao||({'APP-TESTE':'Aplicativo','WHATSAPP-TESTE':'WhatsApp','APP':'Aplicativo','WHATSAPP':'WhatsApp'}[r.origem])||'Não identificada';
+ function field(label,value){const line=add('p','');line.style.cssText='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #334155;padding:8px 0;text-align:left';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;line.append(l,v);}
+ field('Participante',r.participante);
+ field('Competição',r.competicao);
+ field('Rodada',r.rodada+'ª rodada');
+ field('Origem do envio',origin);
+ if(origin==='WhatsApp')field('Mensagem original (Brasília)',r.dataOriginalBrasil&&r.horaOriginalBrasil?r.dataOriginalBrasil+' às '+r.horaOriginalBrasil:'Horário indisponível');
+ field('Registro no sistema (Brasília)',r.dataBrasil+' às '+r.horaBrasil);
+ const count=add('h2','18/18');count.style.cssText='text-align:center;color:#86efac';add('p','Palpites registrados').style.textAlign='center';
+ add('h3','Protocolo de envio');const protocol=add('p',r.protocolo);protocol.style.overflowWrap='anywhere';
  add('p','🔒 Envio definitivo. Palpites bloqueados.');
  const lines=['🏆 *'+r.competicao.toUpperCase()+'*','⚽ *'+r.rodada+'ª RODADA*','👤 '+r.participante];let day='';
  const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Consultar meus 18 palpites';details.append(summary);
  for(const p of r.palpites){const date=data.jogos.find(j=>j.id===p.id)?.data||'';if(date!==day){day=date;lines.push('','📅 '+day,'');const h=document.createElement('h3');h.textContent=day;details.append(h);}const line=p.clubeCasa+' '+p.casa+' x '+p.fora+' '+p.clubeFora;lines.push(line);const el=document.createElement('p');el.textContent=line;details.append(el);}
- lines.push('','⚠️ TESTE — registro no laboratório, sem validade oficial.','Protocolo: '+r.protocolo,r.dataBrasil+' às '+r.horaBrasil+' (Brasília)');
+ lines.push('','⚠️ TESTE — registro no laboratório, sem validade oficial.','Origem: '+origin);if(origin==='WhatsApp')lines.push('Mensagem original: '+(r.dataOriginalBrasil&&r.horaOriginalBrasil?r.dataOriginalBrasil+' às '+r.horaOriginalBrasil+' (Brasília)':'Horário indisponível'));lines.push('Protocolo: '+r.protocolo,'Registro: '+r.dataBrasil+' às '+r.horaBrasil+' (Brasília)');
  const message=lines.join('\n');
- const share=add('button','Compartilhar no WhatsApp');share.type='button';share.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+ const share=add('button','Compartilhar no WhatsApp');share.type='button';share.style.cssText='background:#15803d;color:white';share.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
  const copy=add('button','Copiar palpites');copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(message);copy.textContent='✓ Palpites copiados';}catch{preview.hidden=false;preview.focus();preview.select();}};
  const preview=document.createElement('textarea');preview.readOnly=true;preview.value=message;preview.hidden=true;preview.setAttribute('aria-label','Mensagem para copiar');preview.style.width='100%';panel.append(preview,details);fixtureList.append(panel);
 }
